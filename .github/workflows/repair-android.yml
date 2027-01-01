@@ -15,24 +15,21 @@ jobs:
           flutter-version: "3.50.4"
           channel: "stable"
           cache: true
-      - name: Backup existing android/app/src
+      - name: Recreate clean Android project
         run: |
           mkdir -p /tmp/src_backup
-          if [ -d android/app/src ]; then
-            cp -a android/app/src/. /tmp/src_backup/
-          fi
-      - name: Regenerate Android project
-        run: flutter create --platforms=android .
-      - name: Restore android/app/src
-        run: |
+          [ -d android/app/src ] && cp -a android/app/src/. /tmp/src_backup/
+          rm -rf android
+          flutter create --platforms=android --org com.saddam.admin .
           mkdir -p android/app/src
           cp -a /tmp/src_backup/. android/app/src/
-      - name: Commit updated android folder
+          rm -f android/.gitignore
+      - name: Commit complete android folder
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add android
+          git add -f android
           if ! git diff --cached --quiet; then
-            git commit -m "chore(android): regenerate Gradle project and preserve src"
+            git commit -m "chore(android): clean regenerate Gradle project"
             git push
           fi
