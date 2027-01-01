@@ -1,0 +1,33 @@
+# ملفات البيئة السرية (لا تُرفع إلى GitHub)
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# مجلدات البناء والتخزين المؤقت (Flutter / ويب / Node)
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+node_modules/
+.next/
+dist/
+out/
+
+# ملفات Android محلية (تُعاد إنشاؤها بواسطة Flutter)
+android/local.properties
+android/.gradle/
+android/gradlew
+android/gradlew.bat
+android/app/build/
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+
+# مخرجات النشر
+releases_manual/
+*.apk
+*.zip
